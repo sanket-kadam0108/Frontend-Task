@@ -1,0 +1,68 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   index.css  – Global base styles
+   Resets the Vite default layout so GenericTable takes full width/height.
+   The table's own styles (colours, typography, components) live in
+   src/styles/table.css which is imported by GenericTable.tsx.
+───────────────────────────────────────────────────────────────────────────── */
+
+/* Box-sizing reset – prevents padding from breaking layout calculations */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove default margin/padding from all elements */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  /* Smooth font rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Dark background to match the table theme */
+  background-color: #0d0e1a;
+}
+
+/* Allow #root to stretch to full viewport height */
+#root {
+  /* Override Vite default: remove fixed width, center, and border */
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  border: none;
+  display: block;
+}
+
+/* Remove default list styling globally */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Make images responsive by default */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Remove default button styling – components define their own */
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Smooth scrolling for anchor navigation */
+html {
+  scroll-behavior: smooth;
+}
